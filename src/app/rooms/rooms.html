@@ -1,0 +1,107 @@
+<section class="sectionRooms">
+  <div class="filterContainer">
+    <div class="filterGroup">
+      <label>Price Per Night</label>
+      <div class="priceRangeContainer">
+        <div class="rangeSliders">
+          <input type="range" [(ngModel)]="priceRange.min" min="0" max="1000" class="rangeMin" />
+          <input type="range" [(ngModel)]="priceRange.max" min="0" max="1000" class="rangeMax" />
+          <div class="rangeTrack" [ngStyle]="getTrackStyle()"></div>
+        </div>
+        <div class="priceInputs">
+          <div class="priceInput">
+            <span>$</span>
+            <input type="number" [(ngModel)]="priceRange.min" placeholder="0" />
+          </div>
+          <div class="priceInput">
+            <span>$</span>
+            <input type="number" [(ngModel)]="priceRange.max" placeholder="1000" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filterGroup">
+      <label>Room Type</label>
+      <select [(ngModel)]="selectedRoomType">
+        <option value="">All Rooms</option>
+        <option *ngFor="let type of roomTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filterGroup">
+      <label>Check-in</label>
+      <input type="date" [(ngModel)]="checkInDate" [min]="getTodayDate()" />
+    </div>
+
+    <div class="filterGroup">
+      <label>Check-out</label>
+      <input type="date" [(ngModel)]="checkOutDate" [min]="getMinCheckOutDate()" />
+    </div>
+
+    <div class="filterGroup">
+      <label>Guests</label>
+      <input type="number" [(ngModel)]="guests" min="1" placeholder="1" />
+    </div>
+
+    <button class="applyBtn" (click)="applyFilter()">APPLY FILTER</button>
+    <button class="resetBtn" (click)="resetFilter()">RESET</button>
+  </div>
+
+  <div class="roomsContainer">
+    @if (roomsByHotel && filteredRoomsByHotel.length > 0) { @for (room of filteredRoomsByHotel;
+    track room.id) {
+    <div class="roomCard">
+      <div class="divHoverCards">
+        <div class="roomImage">
+          @if (room.images && room.images.length > 0) {
+          <img src="{{ room.images[0].source }}" alt="{{ room.name }}" />
+          } @else {
+          <div class="noImage">No Image Available</div>
+          }
+        </div>
+        <h4>{{ room.name }}</h4>
+        <p class="roomPrice">${{ room.pricePerNight }}/night</p>
+        <p class="roomGuests">Max Guests: {{ room.maximumGuests }}</p>
+        <button
+          class="bookBtn"
+          routerLink="/roompage"
+          [queryParams]="{ roomId: room.id }"
+          [disabled]="!room.available"
+        >
+          Book Now
+        </button>
+      </div>
+    </div>
+    } } @else if (filteredRooms.length > 0) { @for (room of filteredRooms; track room.id) {
+    <div class="roomCard">
+      <div class="divHoverCards">
+        <div class="roomImage">
+          @if (room.images && room.images.length > 0) {
+          <img src="{{ room.images[0].source }}" alt="{{ room.name }}" />
+          } @else {
+          <div class="noImage">No Image Available</div>
+          }
+        </div>
+        <h4>{{ room.name }}</h4>
+        <p class="roomPrice">${{ room.pricePerNight }}/night</p>
+        <p class="roomGuests">Max Guests: {{ room.maximumGuests }}</p>
+        <button
+          routerLink="/roompage"
+          [queryParams]="{ roomId: room.id }"
+          class="bookBtn"
+          [disabled]="!room.available"
+        >
+          Book Now
+        </button>
+      </div>
+    </div>
+    } } @else {
+    <div class="noResults">
+      <p>No rooms match your filter criteria. Please try adjusting your search.</p>
+    </div>
+    }
+  </div>
+</section>

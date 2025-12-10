@@ -1,0 +1,29 @@
+<button (click)="scrollToTop()" class="scroll-to-top-button" [class.show]="windowScrolled">
+  <div class="arrow">
+    <div class="arrowLeft"></div>
+    <div class="arrowRight"></div>
+  </div>
+</button>
+
+<section class="sectionHome">
+  <div class="textHome">
+    <h1>
+      <img [src]="star" alt="star" /><img [src]="star" alt="star" /><img
+        [src]="star"
+        alt="star"
+      /><img [src]="star" alt="star" /><img [src]="star" alt="star" />Five Star Hotels<img
+        [src]="star"
+        alt="star"
+      /><img [src]="star" alt="star" /><img [src]="star" alt="star" /><img
+        [src]="star"
+        alt="star"
+      /><img [src]="star" alt="star" />
+    </h1>
+    <h2>and we like to keep it that way!</h2>
+    <button id="seeHotels" routerLink="Hotels">SEE HOTELS</button>
+  </div>
+</section>
+<section class="guestsFav">
+  <div class="guestsFavRooms"><h2>Guests Favorite Rooms</h2></div>
+  <router-outlet></router-outlet>
+</section>

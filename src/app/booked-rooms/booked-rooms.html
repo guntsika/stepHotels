@@ -1,0 +1,48 @@
+<table class="booking-table">
+  <thead>
+    <tr>
+      <th>Hotel</th>
+      <th>Room</th>
+      <th>Customer</th>
+      <th>Status</th>
+      <th>Check in</th>
+      <th>Check out</th>
+      <th>Total Price</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (roomBook of booked; track $index) {
+    <tr>
+      <td>
+        <img [src]="" alt="Hotel" class="hotel-img" />
+      </td>
+
+      <td>
+        <img [src]="" alt="Room" class="room-img" />
+      </td>
+
+      <td class="customer-info">
+        <div class="name">name: {{ roomBook.customerName }}</div>
+        <div class="phone">phone: {{ roomBook.customerPhone }}</div>
+      </td>
+
+      <td>
+        @if (roomBook.isConfirmed === true) {
+        <span class="status booked">booked</span>
+        }
+      </td>
+
+      <td>{{ roomBook.checkInDate }}</td>
+      <td>{{ roomBook.checkOutDate }}</td>
+      <td>{{ roomBook.totalPrice }}</td>
+
+      <td>
+        <button (click)="deleteBookedItem(roomBook.id, $index)" class="btn-cancel">
+          CANCEL BOOKING
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>

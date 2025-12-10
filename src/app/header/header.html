@@ -1,0 +1,162 @@
+<section class="sectionHeader">
+  <div class="stepLogo" style="@media (max-width: 1024px) {order: 2}">
+    <img [src]="stepLogo" alt="StepLogo" routerLink="/" />
+  </div>
+
+  <div class="pages">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="Rooms" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Rooms</a
+    >
+    <a routerLink="Hotels" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Hotels</a
+    >
+    <a
+      routerLink="BookedRooms"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Booked rooms</a
+    >
+  </div>
+
+  <div class="right">
+    <nav class="autorization">
+      <ul>
+        @if (!isLoggedIn) {
+        <li>
+          <a
+            routerLink="/Login"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Log In</a
+          >
+        </li>
+        <li>
+          <a
+            routerLink="/Register"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Register</a
+          >
+        </li>
+        } @else {
+        <li>
+          <span class="user-welcome">Welcome, {{ currentUser?.firstName }}!</span>
+        </li>
+        <li>
+          <button class="logout-btn" (click)="logout()">Log Out</button>
+        </li>
+        }
+      </ul>
+    </nav>
+    <button
+      class="darkModeBtn"
+      (click)="toggleDarkMode()"
+      [class.active]="isDarkMode"
+      title="Toggle Dark Mode"
+    >
+      <svg
+        *ngIf="!isDarkMode"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg
+        *ngIf="isDarkMode"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <button class="burgerMenu" id="burgerMenu" (click)="toggle()">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      x="0px"
+      y="0px"
+      width="100"
+      height="100"
+      viewBox="0 0 50 50"
+    >
+      <path
+        d="M 5 8 A 2.0002 2.0002 0 1 0 5 12 L 45 12 A 2.0002 2.0002 0 1 0 45 8 L 5 8 z M 5 23 A 2.0002 2.0002 0 1 0 5 27 L 45 27 A 2.0002 2.0002 0 1 0 45 23 L 5 23 z M 5 38 A 2.0002 2.0002 0 1 0 5 42 L 45 42 A 2.0002 2.0002 0 1 0 45 38 L 5 38 z"
+      ></path>
+    </svg>
+  </button>
+</section>
+
+@if(isOpen === true){
+<section class="sectionBurger">
+  <div class="divBurger">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="Rooms" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Rooms</a
+    >
+    <a routerLink="Hotels" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Hotels</a
+    >
+    <a
+      routerLink="BookedRooms"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="aBookedRooms"
+      >Booked rooms
+    </a>
+    @if (!isLoggedIn) {
+    <a routerLink="/Register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Register</a
+    >
+    <a routerLink="/Login" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Log In</a
+    >
+    } @else {
+    <button class="burger-logout-btn" (click)="logout()">Log Out</button>
+    }
+  </div>
+</section>
+} @if (isOpen === false) {
+<section class="sectionBurger1">
+  <div class="divBurger">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="Rooms" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Rooms</a
+    >
+    <a routerLink="Hotels" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Hotels</a
+    >
+    <a
+      routerLink="BookedRooms"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Booked rooms
+    </a>
+    @if (!isLoggedIn) {
+    <a routerLink="/Register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Register</a
+    >
+    <a routerLink="/Login" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Log In</a
+    >
+    } @else {
+    <button class="burger-logout-btn" (click)="logout()">Log Out</button>
+    }
+  </div>
+</section>
+}

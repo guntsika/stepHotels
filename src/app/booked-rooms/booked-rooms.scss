@@ -1,0 +1,185 @@
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.booking-table {
+  width: 100%;
+  max-width: 90%;
+  table-layout: fixed;
+  justify-self: center;
+}
+
+.booking-table th,
+.booking-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: sans-serif;
+  overflow-x: auto;
+  background: #fff;
+  transition: all 0.3s ease;
+
+  thead {
+    background: #f5f5f5;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    tr th {
+      padding: 14px 10px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: #222;
+      border-bottom: 2px solid #ddd;
+      white-space: nowrap;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eee;
+
+    td {
+      padding: 14px 10px;
+      font-size: 14px;
+      color: #333;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+  }
+
+  .hotel-img,
+  .room-img {
+    width: 65px;
+    height: 65px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #f2f2f2;
+  }
+
+  .customer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    .name {
+      font-weight: 600;
+      font-size: 15px;
+      color: #222;
+    }
+
+    .phone {
+      font-size: 13px;
+      color: #777;
+    }
+  }
+
+  .status {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+
+    &.booked {
+      background: #e7e7e7;
+      color: #333;
+    }
+
+    &.pending {
+      background: #ffe6a1;
+      color: #856404;
+    }
+
+    &.canceled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  }
+
+  .btn-cancel {
+    background: #d9534f;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    &:hover {
+      background: #c9302c;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-table thead tr th {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .booking-table tbody tr td {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .hotel-img,
+  .room-img {
+    display: none;
+  }
+
+  .btn-cancel {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+}
+
+body.dark-mode .booking-table {
+  background: #2a2a2a !important;
+
+  thead {
+    background: #1a1a1a !important;
+
+    tr th {
+      color: #e0e0e0 !important;
+      border-bottom-color: #3a3a3a !important;
+    }
+  }
+
+  tbody tr {
+    border-bottom-color: #3a3a3a !important;
+
+    td {
+      color: #e0e0e0 !important;
+    }
+  }
+}
+
+body.dark-mode .status {
+  &.booked {
+    background: #3a3a3a !important;
+    color: #e0e0e0 !important;
+  }
+
+  &.pending {
+    background: #4a3a1a !important;
+    color: #ffcc99 !important;
+  }
+
+  &.canceled {
+    background: #4a2a2a !important;
+    color: #ff9999 !important;
+  }
+}

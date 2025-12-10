@@ -1,0 +1,100 @@
+<section class="room-page">
+  @if (room) {
+  <div class="carousel-container">
+    <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        @for (item of room.images; track $index) {
+        <div class="carousel-item" [ngClass]="{ active: $index === 0 }" data-bs-interval="10000">
+          <img [src]="item.source" class="d-block w-100" alt="Image Not Found" />
+        </div>
+        }
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleInterval"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleInterval"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+  <div class="additional-info">
+    <span> Reservation </span>
+
+    <div class="main-info">
+      <h4>{{ room.name }}</h4>
+      <p>
+        €<span class="price">{{ room.pricePerNight }}</span
+        ><span class="static-text"> - a night</span>
+      </p>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="form" (submit)="bookNow()">
+        @if (errorMessage['submit']) {
+        <div class="alert alert-danger" role="alert">
+          {{ errorMessage['submit'] }}
+        </div>
+        }
+        <div class="input-group">
+          <label for="checkin">Check-In</label>
+          <input type="date" formControlName="checkin" id="checkin" [min]="getTodayDate()" />
+          @if (errorMessage['checkin']) {
+          <p class="error-message">{{ errorMessage['checkin'] }}</p>
+          }
+        </div>
+        <div class="input-group">
+          <label for="checkout">Check-Out</label>
+          <input
+            type="date"
+            formControlName="checkout"
+            id="checkout"
+            [min]="getMinCheckOutDate()"
+          />
+          @if (errorMessage['checkout']) {
+          <p class="error-message">{{ errorMessage['checkout'] }}</p>
+          }
+        </div>
+        <div class="input-group">
+          <label for="name">Customer Name</label>
+          <input
+            type="text"
+            formControlName="name"
+            id="name"
+            placeholder="Please enter your name"
+          />
+          @if (errorMessage['name']) {
+          <p class="error-message">{{ errorMessage['name'] }}</p>
+          }
+        </div>
+        <div class="input-group">
+          <label for="phone">Customer Tel:Phone</label>
+          <input
+            type="tel"
+            formControlName="phone"
+            id="phone"
+            placeholder="Please enter your phone number"
+          />
+          @if (errorMessage['phone']) {
+          <p class="error-message">{{ errorMessage['phone'] }}</p>
+          }
+        </div>
+        <button type="submit" class="btn btn-primary w-100">BOOK NOW</button>
+      </form>
+    </div>
+  </div>
+  } @else {
+  <h1>Room Info Can Not Be Loaded!</h1>
+  }
+</section>

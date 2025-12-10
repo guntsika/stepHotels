@@ -1,0 +1,101 @@
+<section class="register">
+  <form [formGroup]="form" (ngSubmit)="register()">
+    @if (generalError) {
+    <div class="error-message general-error">
+      {{ generalError }}
+    </div>
+    }
+
+    <div class="input-group" [class.has-error]="hasError('firstName')">
+      <label for="firstName">First Name</label>
+      <input
+        type="text"
+        formControlName="firstName"
+        id="firstName"
+        placeholder="John"
+        [attr.aria-invalid]="hasError('firstName')"
+        [attr.aria-describedby]="hasError('firstName') ? 'firstName-error' : null"
+      />
+      @if (hasError('firstName')) {
+      <p class="error-message" id="firstName-error">{{ getFieldError('firstName') }}</p>
+      }
+    </div>
+
+    <div class="input-group" [class.has-error]="hasError('lastName')">
+      <label for="lastName">Last Name</label>
+      <input
+        type="text"
+        formControlName="lastName"
+        id="lastName"
+        placeholder="Doe"
+        [attr.aria-invalid]="hasError('lastName')"
+        [attr.aria-describedby]="hasError('lastName') ? 'lastName-error' : null"
+      />
+      @if (hasError('lastName')) {
+      <p class="error-message" id="lastName-error">{{ getFieldError('lastName') }}</p>
+      }
+    </div>
+
+    <div class="input-group" [class.has-error]="hasError('phoneNumber')">
+      <label for="phoneNumber">Phone Number</label>
+      <input
+        type="tel"
+        formControlName="phoneNumber"
+        id="phoneNumber"
+        placeholder="123456789"
+        maxlength="9"
+        [attr.aria-invalid]="hasError('phoneNumber')"
+        [attr.aria-describedby]="hasError('phoneNumber') ? 'phoneNumber-error' : null"
+      />
+      @if (hasError('phoneNumber')) {
+      <p class="error-message" id="phoneNumber-error">{{ getFieldError('phoneNumber') }}</p>
+      }
+    </div>
+
+    <div class="input-group" [class.has-error]="hasError('email')">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        id="email"
+        placeholder="example@mail.com"
+        [attr.aria-invalid]="hasError('email')"
+        [attr.aria-describedby]="hasError('email') ? 'email-error' : null"
+      />
+      @if (hasError('email')) {
+      <p class="error-message" id="email-error">{{ getFieldError('email') }}</p>
+      }
+    </div>
+
+    <div class="input-group" [class.has-error]="hasError('password')">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        formControlName="password"
+        id="password"
+        placeholder="********"
+        [attr.aria-invalid]="hasError('password')"
+        [attr.aria-describedby]="hasError('password') ? 'password-error' : null"
+      />
+      @if (hasError('password')) {
+      <p class="error-message" id="password-error">{{ getFieldError('password') }}</p>
+      }
+      <small class="hint"
+        >Must be at least 8 characters with uppercase, lowercase, number, and special
+        character.</small
+      >
+
+      @if (this.serverErrors) {
+      <p class="error-message" id="email-error">{{ this.errorp }}</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting" [class.loading]="isSubmitting">
+      @if (isSubmitting) {
+      <span>Registering...</span>
+      } @else {
+      <span>Register</span>
+      }
+    </button>
+  </form>
+</section>

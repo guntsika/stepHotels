@@ -1,0 +1,13 @@
+<section class="sectionHotels">
+  @for (hotel of hotels; track $index) {
+  <div class="hotelCard">
+    <div class="divHoverCards">
+      <img [src]="hotel.featuredImage" [alt]="hotel.name" />
+      <h4>{{ hotel.name }}</h4>
+      <button routerLink="./Rooms" routerLinkActive="active" [queryParams]="{ hotelId: hotel.id }">
+        view rooms
+      </button>
+    </div>
+  </div>
+  }
+</section>

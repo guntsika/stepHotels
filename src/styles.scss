@@ -1,1 +1,340 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+
+  header {
+    box-shadow: rgb(217, 217, 217) 0 2px 5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: white;
+
+    app-header {
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  header {
+    padding: 0;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  width: 100% !important;
+
+  main {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    height: 100%;
+  }
+}
+
+footer {
+  width: 100%;
+  height: 100px;
+  background-color: #272727;
+  margin-top: 200px;
+}
+
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+
+  header {
+    background-color: #2a2a2a !important;
+    box-shadow: rgba(0, 0, 0, 0.5) 0 2px 5px !important;
+
+    app-header {
+      background-color: #2a2a2a;
+
+      .sectionHeader {
+        .right {
+          nav {
+            ul {
+              li {
+                a {
+                  color: white !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  main {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+  }
+
+  footer {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    border-top: 1px solid #3a3a3a;
+  }
+
+  a {
+    transition: 0.3s ease-in-out;
+
+    &:hover {
+      color: #5ab5bf;
+    }
+  }
+
+  button {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #75c5cf;
+
+    &:hover {
+      background-color: #3a3a3a;
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-color: #3a3a3a;
+
+    &:focus {
+      background-color: #333333;
+      border-color: #75c5cf;
+      outline: none;
+    }
+
+    &::placeholder {
+      color: #707070;
+    }
+  }
+
+  .pages {
+    background-color: transparent;
+
+    a {
+      color: #ffffff !important;
+      background-color: #2a2a2a !important;
+
+      &:hover {
+        color: #75c5cf !important;
+      }
+
+      &.active {
+        color: #75c5cf !important;
+      }
+    }
+  }
+
+  .stepLogo {
+    border-right-color: #3a3a3a;
+  }
+
+  #burgerMenu {
+    background-color: #2a2a2a;
+    svg {
+      color: white !important;
+    }
+  }
+
+  .divBurger {
+    background-color: #2a2a2a;
+
+    a {
+      background-color: #2a2a2a !important;
+      color: #ffffff !important;
+      border-top-color: #2a2a2a;
+
+      &:hover {
+        color: #75c5cf;
+        background-color: #3a3a3a;
+      }
+
+      &.active {
+        color: #75c5cf !important;
+      }
+    }
+  }
+
+  .sectionBurger,
+  .sectionBurger1 {
+    background-color: #2a2a2a;
+    height: 200px;
+  }
+
+  .scroll-to-top-button {
+    background-color: #2a2a2a;
+    border-color: #75c5cf;
+
+    svg {
+      color: #75c5cf;
+    }
+
+    &:hover {
+      background-color: #75c5cf;
+
+      svg {
+        color: #2a2a2a;
+      }
+    }
+  }
+
+  .burgerMenu {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+
+    svg {
+      stroke: white;
+      fill: white;
+      opacity: 1 !important;
+    }
+  }
+
+  .darkModeBtn {
+    border-color: #75c5cf;
+    width: 40px;
+    height: 40px;
+
+    svg {
+      color: #75c5cf;
+    }
+
+    &:hover {
+      background-color: #75c5cf;
+
+      svg {
+        color: #2a2a2a;
+      }
+    }
+
+    .active {
+      background-color: #9edbe3;
+
+      svg {
+        color: #2a2a2a;
+      }
+    }
+  }
+
+  .sectionBurger1 {
+    height: 0;
+  }
+
+  img {
+    opacity: 0.85;
+    filter: brightness(0.9);
+  }
+
+  hr {
+    border-color: #3a3a3a;
+  }
+
+  table {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+
+    th,
+    td {
+      border-color: #3a3a3a;
+    }
+  }
+
+  .mat-mdc-drawer {
+    background-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+  }
+
+  .mat-mdc-menu-panel {
+    background-color: #2a2a2a !important;
+
+    .mat-mdc-menu-item {
+      color: #e0e0e0 !important;
+
+      &:hover {
+        background-color: #3a3a3a;
+      }
+    }
+  }
+
+  .mat-mdc-card {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+  }
+
+  .mat-mdc-form-field-label {
+    color: #b0b0b0 !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    background-color: #2a2a2a;
+  }
+
+  .sectionHotels {
+    background-color: #2A2A2A;
+    .hotelCard {
+      box-shadow: #333333 0px 2px 3px !important ;
+      border: #2a2a2a !important;
+      .divHoverCards {
+        h4 {
+          color: white !important;
+        }
+      }
+    }
+  }
+
+  table {
+    background-color: #1a1a1a;
+
+    thead {
+      background-color: #1a1a1a !important;
+      tr {
+        th {
+          color: white !important;
+        }
+      }
+    }
+
+    tbody {
+      background-color: #1a1a1a;
+      tr {
+        td {
+          color: white !important;
+
+          .phone {
+            color: white !important;
+          }
+
+          .name {
+            color: whitesmoke !important;
+          }
+        }
+      }
+    }
+  }
+
+  .sectionRooms {
+    background-color: #1a1a1a !important;
+
+    .filterContainer {
+      background-color: #1a1a1a;
+      label {
+        color: white !important;
+      }
+    }
+  }
+
+  .guestsFav .guestsFavRooms h2 {
+    color: white !important;
+  }
+}

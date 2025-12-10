@@ -1,0 +1,164 @@
+.sectionHotels {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 50px 40px;
+  flex-wrap: wrap;
+  min-height: 700px;
+  gap: 30px;
+  background-color: #f5f5f5;
+  transition: background-color 0.3s ease;
+
+  .hotelCard {
+    width: 400px;
+    height: 320px;
+    display: flex;
+    overflow: hidden;
+    border: 1px solid rgb(220, 219, 219);
+    box-shadow: 0px 2px 3px rgb(225, 225, 225);
+    flex-shrink: 0;
+    margin-top: 30px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+    .divHoverCards {
+      height: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 300ms;
+
+      img {
+        width: 400px;
+        height: fit-content;
+      }
+
+      h4 {
+        height: 50px;
+        color: rgb(100, 99, 99);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+      }
+
+      button {
+        width: 100%;
+        font-size: 22px;
+        font-weight: 700;
+        height: 40px;
+        text-align: center;
+        margin-top: 10px;
+        background-image: linear-gradient(#75c5cf, #9bc9cf);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 300ms;
+
+        &:hover {
+          border: #75c5cf 1px solid;
+          background-image: none;
+          background-color: rgb(243, 255, 255);
+          color: #75c5cf;
+        }
+      }
+
+      &:hover {
+        animation: hoverHotels 0.3s linear;
+        transform: translateY(-267px);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .sectionHotels {
+    padding: 0;
+    .hotelCard {
+      max-width: 90%;
+      max-height: 400px;
+      .divHoverCards {
+        img {
+          width: 100%;
+          height: fit-content;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionHotels {
+    padding: 0;
+    height: fit-content;
+    padding-bottom: 40px;
+    .hotelCard {
+      max-width: 100%;
+      max-height: 230px;
+      .divHoverCards {
+
+        img {
+          width: 100%;
+          height: fit-content;
+        }
+      }
+    }
+  }
+}
+
+@keyframes hoverHotels {
+  0% {
+    transform: translateY(0px);
+  }
+
+  25% {
+    transform: translateY(-68px);
+  }
+
+  50% {
+    transform: translateY(-136px);
+  }
+
+  75% {
+    transform: translateY(-204px);
+  }
+  100% {
+    transform: translateY(-267px);
+  }
+}
+
+@keyframes hoverHotelsresponsive {
+  0% {
+    transform: translateY(0px);
+  }
+
+  100% {
+    transform: translateY(180px);
+  }
+}
+
+body.dark-mode .sectionHotels {
+  background-color: #1a1a1a;
+
+  .hotelCard {
+    border-color: #3a3a3a;
+    background-color: #2a2a2a;
+    box-shadow: 0px 2px 3px rgba(0, 0, 0, 0.5);
+
+    .divHoverCards {
+      h4 {
+        color: #e0e0e0;
+      }
+
+      button {
+        background-image: linear-gradient(#5ab5bf, #75c5cf);
+
+        &:hover {
+          background-color: #1a1a1a;
+          color: #75c5cf;
+          border-color: #75c5cf;
+        }
+      }
+    }
+  }
+}

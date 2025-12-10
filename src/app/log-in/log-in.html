@@ -1,0 +1,51 @@
+<section class="login">
+  <form [formGroup]="form" (submit)="login()">
+    <h2>Login</h2>
+
+    @if (errorMessage['submit']) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage['submit'] }}
+    </div>
+    }
+
+    <div class="input-group">
+      <label for="email">Email</label>
+      <input type="email" formControlName="email" id="email" placeholder="Example@mail.com" />
+      @if (errorMessage['email']) {
+      <p class="error-message">{{ errorMessage['email'] }}</p>
+      }
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <div class="password-input-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          id="password"
+          placeholder="Enter your password"
+        />
+        <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+          @if (showPassword) {
+          <span>Hide</span>
+          } @else {
+          <span>Show</span>
+          }
+        </button>
+      </div>
+      @if (errorMessage['password']) {
+      <p class="error-message">{{ errorMessage['password'] }}</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting">
+      @if (isSubmitting) {
+      <span>Logging in...</span>
+      } @else {
+      <span>Login</span>
+      }
+    </button>
+
+    <p class="register-link">Don't have an account? <a href="/Register">Register here</a></p>
+  </form>
+</section>
