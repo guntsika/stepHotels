@@ -64,6 +64,13 @@ body.dark-mode {
               li {
                 a {
                   color: white !important;
+
+                  &:hover {
+                    color: #75c5cf !important;
+                  }
+                  &.active {
+                    color: #75c5cf !important;
+                  }
                 }
               }
             }
@@ -281,7 +288,7 @@ body.dark-mode {
   }
 
   .sectionHotels {
-    background-color: #2A2A2A;
+    background-color: #2a2a2a;
     .hotelCard {
       box-shadow: #333333 0px 2px 3px !important ;
       border: #2a2a2a !important;
